@@ -18,6 +18,9 @@ const photos = [
 const placeholder = './resources/photo-placeholder.svg';
 let openingPauseMs = 1500;
 let milestonePauseMs = 2000;
+let storyPlaying = false;
+let screenLock;
+let requestingScreenLock = false;
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -49,6 +52,25 @@ function show(element, visible) {
   element.setAttribute('aria-hidden', String(!visible));
 }
 
+async function keepScreenAwake() {
+  if (!storyPlaying || document.visibilityState !== 'visible' || !navigator.wakeLock ||
+      requestingScreenLock || (screenLock && !screenLock.released)) return;
+
+  requestingScreenLock = true;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    if (storyPlaying && document.visibilityState === 'visible') {
+      screenLock = lock;
+    } else {
+      await lock.release();
+    }
+  } catch {
+    // Browsers can decline a lock, for example when the device is low on power.
+  } finally {
+    requestingScreenLock = false;
+  }
+}
+
 async function transitionsFinished(...elements) {
   // Commit the new styles so getAnimations includes the transitions just started.
   chapter.getBoundingClientRect();
@@ -57,6 +79,20 @@ async function transitionsFinished(...elements) {
 }
 
 async function play() {
+  storyPlaying = true;
+  void keepScreenAwake();
+  try {
+    await playStory();
+  } finally {
+    storyPlaying = false;
+    if (screenLock && !screenLock.released) {
+      void screenLock.release().catch(() => {});
+    }
+    screenLock = undefined;
+  }
+}
+
+async function playStory() {
   show(replay, false);
   chapter.classList.add('resetting');
   chapter.classList.remove('eight', 'infinity');
@@ -113,4 +149,5 @@ photos.forEach((photo) => {
 });
 
 replay.addEventListener('click', play);
+document.addEventListener('visibilitychange', keepScreenAwake);
 loadConfig().then(play);
