@@ -1,0 +1,19 @@
+apps/Infinity_Anniversary/script.js
+  s_27e4567c1d05b5::t_8b799ab32c5642 21-23,55-73,82-95,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "610c207a2f4f1688e1ee9bf6d7898976def06364",
+  "prompts": {},
+  "sessions": {
+    "s_27e4567c1d05b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28ed4-3640-7852-a72b-2fb747e96f5d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Rohit Dharap <dharaprohit96@gmail.com>"
+    }
+  }
+}
