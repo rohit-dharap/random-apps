@@ -138,12 +138,21 @@ body {
 }
 
 .captions {
+  position: relative;
   display: grid;
   width: 100%;
-  min-height: 3.8em;
+  min-height: 4.15em;
   align-items: start;
   font-size: clamp(1.15rem, 5vw, 1.55rem);
   line-height: 1.38;
+  transition: min-height var(--lift-duration) var(--ease-out),
+    margin-block-start var(--lift-duration) var(--ease-out);
+}
+
+.sequence:has(.milestone-space:not(.final-space)) .captions {
+  min-height: 0;
+  /* The upright 8 leaves extra room inside its square rotation box. */
+  margin-block-start: calc(var(--glyph-size) * -.12);
 }
 
 .caption {
@@ -164,8 +173,13 @@ body {
   color: #9a5365;
 }
 
+#message,
+#ending {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
 #today-message {
-  align-self: end;
   margin-bottom: 5px;
 }
 
