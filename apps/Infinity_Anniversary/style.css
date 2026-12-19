@@ -27,7 +27,7 @@ body {
 
 .chapter {
   --glyph-size: min(59vw, 258px, 35svh);
-  --milestone-photo-height: min(74vw, 286px, 44svh);
+  --milestone-photo-height: min(84vw, 340px, 49svh, calc(100svh - var(--glyph-size) - 112px));
   --final-photo-height: min(76vw, 310px, 47svh);
   position: relative;
   display: grid;
@@ -162,6 +162,11 @@ body {
 
 .caption strong {
   color: #9a5365;
+}
+
+#today-message {
+  align-self: end;
+  margin-bottom: 5px;
 }
 
 /* Growing this row moves the symbol and caption up together. */
