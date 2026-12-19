@@ -11,7 +11,9 @@ const milestoneCard = document.querySelector('#milestone-card');
 const finalCard = document.querySelector('#final-card');
 const replay = document.querySelector('#replay');
 const music = document.querySelector('#music');
+const musicStatus = document.querySelector('#music-status');
 const soundtrack = document.querySelector('#soundtrack');
+const musicGesture = window.PointerEvent ? 'pointerup' : 'touchend';
 const photos = [
   document.querySelector('#opening-photo'),
   document.querySelector('#milestone-photo'),
@@ -154,10 +156,18 @@ async function playMusic() {
   try {
     await soundtrack.play();
   } catch (error) {
-    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+    if (error.name === 'NotAllowedError' && soundtrack.paused) {
+      musicStatus.textContent = 'Tap anywhere for music';
+      musicStatus.hidden = false;
+    } else if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
       console.warn('Could not start the anniversary soundtrack.', error);
     }
   }
+}
+
+function stopListeningForMusicGesture() {
+  document.removeEventListener(musicGesture, playMusic);
+  document.removeEventListener('click', playMusic);
 }
 
 music.addEventListener('click', () => {
@@ -169,13 +179,17 @@ music.addEventListener('click', () => {
 });
 
 soundtrack.addEventListener('playing', () => {
-  document.removeEventListener('click', playMusic);
+  stopListeningForMusicGesture();
+  musicStatus.hidden = true;
   music.hidden = false;
   music.textContent = 'Pause music';
 });
 
 soundtrack.addEventListener('error', () => {
-  document.removeEventListener('click', playMusic);
+  stopListeningForMusicGesture();
+  musicStatus.textContent = 'Music could not load';
+  musicStatus.hidden = false;
+  music.hidden = true;
 });
 
 soundtrack.addEventListener('pause', () => {
@@ -191,6 +205,7 @@ replay.addEventListener('click', () => {
   void play();
 });
 document.addEventListener('visibilitychange', keepScreenAwake);
+document.addEventListener(musicGesture, playMusic);
 document.addEventListener('click', playMusic);
 void playMusic();
 loadConfig().then(play);

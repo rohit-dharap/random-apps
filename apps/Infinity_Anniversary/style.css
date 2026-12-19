@@ -264,6 +264,23 @@ body {
   right: max(12px, env(safe-area-inset-right));
 }
 
+.music-status {
+  position: fixed;
+  z-index: 2;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: #fff8f4;
+  font: .85rem system-ui, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 .chapter.resetting * {
   transition: none;
 }
