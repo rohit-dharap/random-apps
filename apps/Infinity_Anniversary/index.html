@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fce9e5" />
+    <meta name="description" content="Eight years together, and a love with no end." />
+    <title>Eight years, endlessly</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="story">
+      <section id="chapter" class="chapter" aria-label="Anniversary story">
+        <figure id="opening" class="opening photo-card">
+          <img id="opening-photo" src="./resources/photo-placeholder.svg" alt="Photo placeholder for the beginning of your journey" />
+        </figure>
+
+        <div class="sequence">
+          <div id="symbol" class="symbol" role="img" aria-label="Zero" aria-hidden="true">
+            <svg id="rotor" class="rotor" viewBox="-110 -110 220 220" aria-hidden="true">
+              <path d="M 0 0 C 24 -16 44 -32 44 -56 C 44 -108 -44 -108 -44 -56 C -44 -32 -24 -16 0 0" />
+              <path id="lower-loop" class="lower-loop" pathLength="1" d="M 0 0 C 24 16 44 32 44 56 C 44 108 -44 108 -44 56 C -44 32 -24 16 0 0" />
+            </svg>
+          </div>
+
+          <div class="captions" aria-live="polite">
+            <p id="message" class="caption" aria-hidden="true">On this day, you started your journey together from <strong>0</strong>.</p>
+            <p id="today-message" class="caption" aria-hidden="true">And today, we reached here.</p>
+            <p id="ending" class="caption" aria-hidden="true">Best wishes for your journey of love till <strong>infinity and beyond!</strong></p>
+          </div>
+
+          <div id="gallery" class="gallery">
+            <figure id="milestone-card" class="memory photo-card" aria-hidden="true">
+              <img id="milestone-photo" src="./resources/image2.jpg" alt="A family portrait with a child flashing a peace sign" />
+            </figure>
+            <figure id="final-card" class="memory photo-card" aria-hidden="true">
+              <img id="final-photo" src="./resources/image3.jpg" alt="The couple smiling together in traditional attire" />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <button id="replay" class="replay" type="button" aria-hidden="true">↻ <span>Replay</span></button>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

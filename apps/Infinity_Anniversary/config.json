@@ -1,0 +1,10 @@
+{
+  "openingPauseMs": 1000,
+  "milestonePauseMs": 2000,
+  "resourcePath": "./resources/",
+  "photos": [
+    { "src": "photo-placeholder.svg", "alt": "A photo from the beginning of their journey", "caption": "A PLACE FOR YOUR FIRST PHOTO" },
+    { "src": "image2.jpg", "alt": "A family portrait with a child flashing a peace sign", "caption": "EIGHT YEARS OF LITTLE MOMENTS" },
+    { "src": "image3.jpg", "alt": "The couple smiling together in traditional attire", "caption": "THE ADVENTURE GOES ON" }
+  ]
+}
