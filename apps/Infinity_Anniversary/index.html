@@ -6,12 +6,16 @@
     <meta name="theme-color" content="#fce9e5" />
     <meta name="description" content="Eight years together, and a love with no end." />
     <title>Eight years, endlessly</title>
-    <link rel="stylesheet" href="./style.css?v=music2" />
+    <link rel="stylesheet" href="./style.css?v=welcome" />
   </head>
   <body>
     <main class="story">
-      <section id="chapter" class="chapter" aria-label="Anniversary story">
-        <figure id="opening" class="opening photo-card">
+      <button id="welcome" class="welcome" type="button">
+        <span class="welcome-title">Made with love ❤️</span>
+        <span class="welcome-hint">Tap to begin <span class="welcome-arrow" aria-hidden="true">↓</span></span>
+      </button>
+      <section id="chapter" class="chapter" aria-label="Anniversary story" tabindex="-1">
+        <figure id="opening" class="opening photo-card" aria-hidden="true">
           <img id="opening-photo" src="./resources/image1.jpg" width="1240" height="825" alt="The couple together on their wedding day" />
         </figure>
 
@@ -44,6 +48,6 @@
       <p id="music-status" class="music-status" role="status" hidden></p>
       <audio id="soundtrack" src="./resources/saavar-re-mana.mp3" preload="auto"></audio>
     </main>
-    <script src="./script.js?v=music2"></script>
+    <script src="./script.js?v=welcome"></script>
   </body>
 </html>

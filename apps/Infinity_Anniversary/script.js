@@ -1,4 +1,5 @@
 const chapter = document.querySelector('#chapter');
+const welcome = document.querySelector('#welcome');
 const opening = document.querySelector('#opening');
 const symbol = document.querySelector('#symbol');
 const rotor = document.querySelector('#rotor');
@@ -13,7 +14,6 @@ const replay = document.querySelector('#replay');
 const music = document.querySelector('#music');
 const musicStatus = document.querySelector('#music-status');
 const soundtrack = document.querySelector('#soundtrack');
-const musicGesture = window.PointerEvent ? 'pointerup' : 'touchend';
 const photos = [
   document.querySelector('#opening-photo'),
   document.querySelector('#milestone-photo'),
@@ -107,7 +107,7 @@ async function playStory() {
   chapter.getBoundingClientRect();
   chapter.classList.remove('resetting');
 
-  await photos[0].decode().catch(() => {});
+  await Promise.all([photos[0].decode().catch(() => {}), transitionsFinished(welcome)]);
   await pause(openingPauseMs);
   show(opening, false);
   show(symbol, true);
@@ -157,18 +157,31 @@ async function playMusic() {
     await soundtrack.play();
   } catch (error) {
     if (error.name === 'NotAllowedError' && soundtrack.paused) {
-      musicStatus.textContent = 'Tap anywhere for music';
-      musicStatus.hidden = false;
+      music.textContent = 'Play music';
+      music.hidden = false;
     } else if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
+      showMusicError();
       console.warn('Could not start the anniversary soundtrack.', error);
     }
   }
 }
 
-function stopListeningForMusicGesture() {
-  document.removeEventListener(musicGesture, playMusic);
-  document.removeEventListener('click', playMusic);
+function showMusicError() {
+  if (!welcome.disabled) return;
+  musicStatus.textContent = 'Music could not load';
+  musicStatus.hidden = false;
+  music.hidden = true;
 }
+
+const settingsReady = loadConfig();
+
+welcome.addEventListener('click', () => {
+  welcome.disabled = true;
+  void playMusic();
+  show(welcome, false);
+  chapter.focus({ preventScroll: true });
+  void settingsReady.then(play);
+}, { once: true });
 
 music.addEventListener('click', () => {
   if (soundtrack.paused) {
@@ -179,18 +192,12 @@ music.addEventListener('click', () => {
 });
 
 soundtrack.addEventListener('playing', () => {
-  stopListeningForMusicGesture();
   musicStatus.hidden = true;
   music.hidden = false;
   music.textContent = 'Pause music';
 });
 
-soundtrack.addEventListener('error', () => {
-  stopListeningForMusicGesture();
-  musicStatus.textContent = 'Music could not load';
-  musicStatus.hidden = false;
-  music.hidden = true;
-});
+soundtrack.addEventListener('error', showMusicError);
 
 soundtrack.addEventListener('pause', () => {
   music.textContent = 'Play music';
@@ -205,7 +212,3 @@ replay.addEventListener('click', () => {
   void play();
 });
 document.addEventListener('visibilitychange', keepScreenAwake);
-document.addEventListener(musicGesture, playMusic);
-document.addEventListener('click', playMusic);
-void playMusic();
-loadConfig().then(play);
