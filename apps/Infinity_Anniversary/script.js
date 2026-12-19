@@ -10,6 +10,8 @@ const gallery = document.querySelector('#gallery');
 const milestoneCard = document.querySelector('#milestone-card');
 const finalCard = document.querySelector('#final-card');
 const replay = document.querySelector('#replay');
+const music = document.querySelector('#music');
+const soundtrack = document.querySelector('#soundtrack');
 const photos = [
   document.querySelector('#opening-photo'),
   document.querySelector('#milestone-photo'),
@@ -148,6 +150,47 @@ photos.forEach((photo) => {
   });
 });
 
-replay.addEventListener('click', play);
+async function playMusic() {
+  try {
+    await soundtrack.play();
+  } catch (error) {
+    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+      console.warn('Could not start the anniversary soundtrack.', error);
+    }
+  }
+}
+
+music.addEventListener('click', () => {
+  if (soundtrack.paused) {
+    void playMusic();
+  } else {
+    soundtrack.pause();
+  }
+});
+
+soundtrack.addEventListener('playing', () => {
+  document.removeEventListener('click', playMusic);
+  music.hidden = false;
+  music.textContent = 'Pause music';
+});
+
+soundtrack.addEventListener('error', () => {
+  document.removeEventListener('click', playMusic);
+});
+
+soundtrack.addEventListener('pause', () => {
+  music.textContent = 'Play music';
+});
+
+replay.addEventListener('click', () => {
+  if (soundtrack.readyState > 0) {
+    const keepPlaying = !soundtrack.paused;
+    soundtrack.currentTime = 0;
+    if (keepPlaying) void playMusic();
+  }
+  void play();
+});
 document.addEventListener('visibilitychange', keepScreenAwake);
+document.addEventListener('click', playMusic);
+void playMusic();
 loadConfig().then(play);
