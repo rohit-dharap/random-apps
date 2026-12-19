@@ -1,0 +1,27 @@
+apps/Infinity_Anniversary/style.css
+  s_27e4567c1d05b5::t_8da49a23b5084e 240,255,260-264
+  s_27e4567c1d05b5::t_e2d61606cde7dc 265-266
+apps/Infinity_Anniversary/script.js
+  s_27e4567c1d05b5::t_8da49a23b5084e 13-14,161-170,173-176,181-192
+  s_27e4567c1d05b5::t_547baac966c54f 157-158,171-172,177-180,194
+  s_27e4567c1d05b5::t_c769dd55a5fb72 153-156,159-160,195
+apps/Infinity_Anniversary/index.html
+  s_27e4567c1d05b5::t_be17d1b03a4ac9 9,46
+  s_27e4567c1d05b5::t_8da49a23b5084e 42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.22",
+  "base_commit_sha": "6648af69782b8842d98ce84ac911a4837396adc3",
+  "prompts": {},
+  "sessions": {
+    "s_27e4567c1d05b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28ed4-3640-7852-a72b-2fb747e96f5d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Rohit Dharap <dharaprohit96@gmail.com>"
+    }
+  }
+}
