@@ -61,10 +61,14 @@ body {
   z-index: 1;
   top: 50%;
   left: 50%;
-  width: min(78vw, 340px, 60svh);
-  aspect-ratio: 4 / 5;
+  width: min(100%, 108svh);
   transform: translate(-50%, -50%);
   transition: opacity 800ms ease, transform 800ms var(--ease-out), visibility 800ms;
+}
+
+.opening img {
+  height: auto;
+  object-fit: contain;
 }
 
 .opening[aria-hidden="true"] {

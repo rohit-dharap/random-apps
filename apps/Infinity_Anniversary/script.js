@@ -16,7 +16,7 @@ const photos = [
   document.querySelector('#final-photo')
 ];
 const placeholder = './resources/photo-placeholder.svg';
-let openingPauseMs = 1000;
+let openingPauseMs = 1500;
 let milestonePauseMs = 2000;
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
